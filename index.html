@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>How does AI work for Sensors?</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AI and Sensors: An Interactive Exhibit on Computer Vision</title>
 <style>
 :root{--ink:#172b3a;--muted:#42576a;--paper:#f5f7fa;--line:#C4C7D1;--accent:#4D5E96;--good:#17643b;--bad:#a51d29}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1.05rem/1.5 system-ui,sans-serif}header,main,footer{max-width:1440px;margin:auto;padding:clamp(1rem,3vw,2rem)}header{background:#173747;color:white;max-width:none}header .inner{max-width:1376px;margin:auto}h1,h2,h3,p{margin:0 0 .65rem}h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.1}h2{font-size:1.55rem;line-height:1.2}h3{font-size:1.1rem}.eyebrow{font-size:.85rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.stages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem}.stage{background:white;border:1px solid var(--line);border-radius:16px;padding:clamp(1rem,2vw,1.6rem);display:flex;flex-direction:column;gap:.7rem;min-width:0}.stage>p{color:var(--muted)}.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}.visual{margin:0;min-width:0;text-align:center}.visual canvas{width:100%;max-width:200px;aspect-ratio:1;display:block;margin:auto;border-radius:8px;border:1px solid var(--line);image-rendering:pixelated}.visual p{font-weight:700;margin:.3rem 0}.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}.tile{background:#f1f5f7;padding:.45rem;border:1px solid var(--line);border-radius:8px;text-align:center;min-width:0}.tile canvas{display:block;width:100%;max-width:92px;aspect-ratio:1;margin:auto;image-rendering:pixelated;border-radius:4px}.tile p{font-size:.85rem;line-height:1.35;margin:.25rem 0;overflow-wrap:anywhere}.wrong{border:3px solid var(--bad);background:#fff0f0}.right{border:2px solid var(--good)}.wrong strong{color:var(--bad)}.right strong{color:var(--good)}button{font:inherit;font-weight:750;color:white;background:var(--accent);border:2px solid transparent;border-radius:9px;padding:.8rem 1rem;min-height:52px;width:100%;cursor:pointer;margin-top:auto}button:hover{background:#084653}button:focus-visible,a:focus-visible{outline:3px solid #ad4e00;outline-offset:4px}a{color:var(--accent)}.skip{position:absolute;top:0;left:0;background:white;padding:1rem;transform:translateY(-120%)}.skip:focus{transform:none}.readout{background:#F0F1F6;border-radius:8px;padding:.7rem;overflow-wrap:anywhere}.bits{font-family:monospace;font-size:1.2rem;letter-spacing:.07em}.note{font-size:.9rem;color:var(--muted)}.score{font-size:1.3rem;font-weight:800}.takeaway{border-left:5px solid var(--accent);padding:.7rem;background:#F0F1F6;font-weight:700}.swatch{display:inline-block;width:1.2em;height:1.2em;vertical-align:middle;border:1px solid #172b3a}.pipeline{display:flex;flex-wrap:wrap;gap:.5rem 1rem;padding:0;list-style:none;font-weight:700}.pipeline li:not(:last-child)::after{content:' →';margin-left:.5rem}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}[hidden]{display:none!important}@media(max-width:760px){.stages{grid-template-columns:1fr}}@media(forced-colors:active){button,.tile,.stage{border:2px solid ButtonText}.wrong{border:4px dashed CanvasText}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
@@ -81,13 +81,22 @@ header .eyebrow{color:#505971}header h1{color:#293247}
 .stage .tiles[aria-label="Test predictions"],.stage .tiles[aria-label="Predictions"],.stage .tiles[aria-label="Additional predictions"]{grid-template-columns:1fr;gap:.7rem}.stage .tile:has(.prediction-info){display:grid;grid-template-columns:minmax(80px,32%) 1fr;align-items:center;text-align:left;padding:.8rem;gap:1rem}.stage .tile:has(.prediction-info) canvas{max-width:160px;width:100%}.stage .tile:has(.prediction-info) .widecanvas{max-width:260px}.stage .prediction-info p{font-size:1rem;margin:.3rem 0}.stage .prediction-info p:nth-child(2){font-weight:750;font-size:1.15rem}.stage .prediction-info strong{display:block;margin-top:.4rem}
 
 .training-mode{font-weight:800;color:#35467e;font-size:1.12rem;}
+
+/* Expandable vocabulary: bold terms, readable definitions, no extra scripts or dependencies. */
+.vocab-box{margin:.65rem 0 0;border:1px solid #C9BDD9;border-left:4px solid #4D5E96;background:#F1EDF8;padding:.2rem .8rem;color:#293247}.vocab-box summary{cursor:pointer;min-height:44px;padding:.55rem 0;color:#293247}.vocab-preview{display:block;font-size:.88rem;line-height:1.5;margin:.3rem 0 0 1rem;color:#35467e}.vocab-box ul{padding-left:1.4rem;margin:.4rem 0 .7rem}.vocab-box li{margin:.45rem 0}.vocab-box summary:focus-visible{outline:3px solid #293247;outline-offset:3px}.vocab-box[open] .vocab-preview{display:none}.vocab-box strong{font-weight:750}@media(forced-colors:active){.vocab-box{border:1px solid CanvasText}}
+
+/* Output settings as plain bold text beside the training button. */
+.train-controls > .training-mode{background:transparent;border:0;border-radius:0;padding:0;font-size:1rem;line-height:1.4;color:#293247;font-weight:750}.train-controls > .training-mode span{font-weight:800}.train-controls:has(> .training-mode){align-items:center;gap:.6rem 1.25rem}@media(max-width:480px){.train-controls:has(> .training-mode){align-items:stretch}}
+
+/* Responsible AI and contextual resources */
+.responsible-ai{max-width:1180px;margin:1.25rem auto 0;background:#fff;border:1px solid #B6BACA;border-top:4px solid #4D5E96;padding:1.25rem;border-radius:0}.responsible-ai h3{font-size:1.35rem}.responsible-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem 1.3rem;margin:.8rem 0}.responsible-grid p{margin:0}.responsible-grid strong{display:block;color:#35467e}.resource-list{margin:.75rem 0 0;border-top:1px solid #B6BACA;padding:.5rem 0 0}.resource-list summary{font-weight:750;color:#35467e;cursor:pointer;padding:.5rem 0;min-height:44px}.resource-list ul{padding-left:1.3rem;margin:.3rem 0 .6rem}.resource-list li{margin:.5rem 0}.resource-list a{font-weight:650;overflow-wrap:anywhere}.resource-list small{display:block;color:#505971}.responsible-ai .observe{margin-top:.8rem}@media(max-width:600px){.responsible-grid{grid-template-columns:1fr}}
 </style></head><body>
-<a class="skip" href="#main">Skip to exhibit</a><header><div class="inner"><p class="eyebrow">Museum / AI engineering</p><h1>How does AI work for Sensors?</h1><p>Explore this interactive exhibit to discover big ideas for non-language machine learning.</p></div></header>
+<a class="skip" href="#main">Skip to exhibit</a><header><div class="inner"><p class="eyebrow">Museum / AI engineering</p><h1>AI and Sensors: An Interactive Exhibit on Computer Vision</h1><p>Explore this interactive exhibit to discover big ideas for non-language machine learning.</p></div></header>
 <nav aria-label="Choose an exhibit" class="labnav"><a href="#image">Image</a><a href="#sound">Sound</a><a href="#motion">Motion</a><a href="#av">Self-driving car</a></nav><main id="main" tabindex="-1"><section id="image" aria-labelledby="image-title"><h2 class="labtitle" id="image-title">01 / Image</h2><ol class="pipeline" aria-label="Four stages"><li>1. Capture</li><li>2. Process</li><li>3. Learn</li><li>4. Predict</li></ol><div class="stages">
-<div class="stage" id="stage1" role="region" aria-labelledby="h1"><p class="eyebrow">01 / Capture</p><div class="sensor-heading"><svg class="sensor-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="7" width="26" height="20" rx="3"/><path d="M10 7l3-4h7l3 4"/><circle cx="16" cy="17" r="6"/></svg><h2 id="h1">Raw sensor data</h2></div><p>A camera measures light. Each pixel becomes a number. Look at this face on a rainy day.</p><div class="pair"><div class="visual"><canvas id="source" role="img" aria-label="Simulated camera image of a smiling face outdoors, with a tree and rain streaks"></canvas><p>Camera image A</p></div><div class="visual"><canvas id="pixelView" role="img" aria-label="Question mark: computer view hidden"></canvas><p id="pixelCaption">What does the computer see?</p></div></div><p class="observe"><strong>Is this a clear picture?</strong> Can you spot the rain or the tree behind the face? Rain can interfere with the image; the tree is background clutter.</p><div class="readout" id="pixelInfo" hidden><p class="note">This enlarged preview groups the original 48 × 48 pixels into 16 × 16 blocks so you can see the squares clearly.</p><p>One original pixel: <span class="swatch" id="swatch" aria-hidden="true"></span> <strong id="decimal"></strong> out of 255</p><p>Binary: <strong class="bits" id="binary"></strong></p><p class="note">0 = black. 255 = white. Eight bits store one grayscale value.</p><p><strong>The computer does not yet know this is a human or a face.</strong> It receives numbers that represent pixel brightness.</p></div><p class="observe"><strong>What does a computer see when it looks at this picture?</strong></p><button id="reveal" aria-pressed="false" aria-controls="pixelInfo pixelView">Reveal pixels</button><div class="sr" id="pixelLive" role="status"></div></div>
+<div class="stage" id="stage1" role="region" aria-labelledby="h1"><p class="eyebrow">01 / Capture</p><div class="sensor-heading"><svg class="sensor-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="7" width="26" height="20" rx="3"/><path d="M10 7l3-4h7l3 4"/><circle cx="16" cy="17" r="6"/></svg><h2 id="h1">Raw sensor data</h2></div><p>A camera measures light. Each pixel becomes a number. Look at this face on a rainy day.</p><div class="pair"><div class="visual"><canvas id="source" role="img" aria-label="Simulated camera image of a smiling face outdoors, with a tree and rain streaks"></canvas><p>Camera image A</p></div><div class="visual"><canvas id="pixelView" role="img" aria-label="Question mark: computer view hidden"></canvas><p id="pixelCaption">What does the computer see?</p></div></div><p class="observe"><strong>Is this a clear picture?</strong> Can you spot the rain or the tree behind the face? Rain can interfere with the image; the tree is background clutter.</p><div class="readout" id="pixelInfo" hidden><p class="note">This enlarged preview groups the original 48 × 48 pixels into 16 × 16 blocks so you can see the squares clearly.</p><p>One original pixel: <span class="swatch" id="swatch" aria-hidden="true"></span> <strong id="decimal"></strong> out of 255</p><p><strong>Binary:</strong> <strong class="bits" id="binary"></strong></p><p class="note">0 = black. 255 = white. Eight bits store one grayscale value.</p><p><strong>The computer does not yet know this is a human or a face.</strong> It receives numbers that represent pixel brightness.</p></div><p class="observe"><strong>What does a computer see when it looks at this picture?</strong></p><button id="reveal" aria-pressed="false" aria-controls="pixelInfo pixelView">Reveal pixels</button><div class="sr" id="pixelLive" role="status"></div></div>
 <div class="stage" id="stage2" role="region" aria-labelledby="h2"><p class="eyebrow">02 / Process</p><h2 id="h2">Signal processing</h2><div class="pair filter-image-comparison"><div class="visual"><canvas id="noisy" role="img" aria-label="Same noisy camera image A"></canvas><p>Before</p></div><div class="visual"><canvas id="processed" role="img" aria-label="Unfiltered image A"></canvas><p>After</p></div><div class="visual filtered-pixel-preview"><canvas id="filteredPixels" role="img" aria-label="Pixel grid of the filtered image"></canvas><p>After: pixel view</p><span class="note">16 × 16 preview</span></div></div><div class="readout" aria-live="polite" aria-atomic="true"><h3 id="filterName">No filter</h3><p id="filterDesc">The original sensor numbers pass through unchanged.</p><p class="note" id="filterStep">1 of 5</p></div><p class="observe"><strong>Is there any background noise? How can you get a clearer signal?</strong> Try out the different filters.</p><div id="filter" class="filter-options" role="group" aria-label="Choose a filter"></div></div>
 <div class="stage" id="stage3" role="region" aria-labelledby="h3"><p class="eyebrow">03 / Learn</p><h2 id="h3">Machine learning</h2><h3>Training Data</h3><p class="note training-mode" id="modeTitle">Similar data</p><p class="note" id="modeDesc">All six examples are smiles: same expression, lighting and angle.</p><div id="training" class="tiles" role="list" aria-label="Labeled training images"></div><h3>Test Data</h3><p class="note">Unseen by the machine. The answers are known to humans.</p><div id="testing" class="tiles" role="list" aria-label="Unseen test images"></div><p class="note">Image A is in training. The six test images never enter training. All use the Stage 2 filter.</p><p class="observe"><strong>Will the machine make better predictions if it learns from varied examples instead of the same pattern?</strong></p><button id="mode" aria-pressed="false">Switch to varied data</button><div id="modeLive" class="sr" role="status"></div></div>
-<div class="stage" id="stage4" role="region" aria-labelledby="h4"><p class="eyebrow">04 / Predict</p><h2 id="h4">Output</h2><p>Compare the prediction with the actual label. The percentage shows how many of the three closest training examples agree, not a guarantee of correctness.</p><div id="resultsStatus" role="status" aria-atomic="true" class="readout">Ready to train. What will the machine predict?</div><div id="results" class="tiles" role="list" aria-label="Test predictions"></div><details id="morePredictions" class="more-predictions" hidden><summary>See 4 more examples</summary><div id="moreResults" class="tiles" role="list" aria-label="Additional predictions"></div></details><p id="comparison" class="note"></p><div class="reflection observe"><p><strong>Are these results what you expected?</strong></p><p>If not, go back to Stage 2 to prepare the data differently using a filter. Or go back to Stage 3 to test with <strong>more varied</strong> data.</p></div><p class="takeaway">AI can learn the wrong patterns and make incorrect predictions. Generative AI can also invent false information, called hallucinations.</p><div class="train-controls"><div class="training-mode">Training mode: <span id="outputMode">Similar data</span><div>Selected filter: <span id="outputFilter">No filter</span></div></div><button id="train" aria-describedby="outputMode outputFilter">Train machine</button></div></div>
+<div class="stage" id="stage4" role="region" aria-labelledby="h4"><p class="eyebrow">04 / Predict</p><h2 id="h4">Output</h2><p>Compare the prediction with the actual label. The percentage shows how many of the three closest training examples agree, not a guarantee of correctness.</p><div id="resultsStatus" role="status" aria-atomic="true" class="readout">Ready to train. What will the machine predict?</div><div id="results" class="tiles" role="list" aria-label="Test predictions"></div><details id="morePredictions" class="more-predictions" hidden><summary>See 4 more examples</summary><div id="moreResults" class="tiles" role="list" aria-label="Additional predictions"></div></details><p id="comparison" class="note"></p><div class="reflection observe"><p><strong>Are these results what you expected?</strong></p><p>If not, go back to Stage 2 to prepare the data differently using a filter. Or go back to Stage 3 to test with <strong>more varied</strong> data.</p></div><p class="takeaway">AI can learn the wrong patterns and make incorrect predictions. Generative AI can also invent false information, called <strong>hallucinations</strong>.</p><div class="train-controls"><div class="training-mode">Training mode: <span id="outputMode">Similar data</span><div>Selected filter: <span id="outputFilter">No filter</span></div></div><button id="train" aria-describedby="outputMode outputFilter">Train machine</button></div></div>
 </div></section><div id="moreLabs"></div><noscript><p>JavaScript is required for the local image calculations and interactive controls.</p></noscript></main><footer><p class="note">Teaching simulations using synthetic sensor data and small nearest-neighbor models. No camera, microphone, personal data or internet is used.</p></footer>
 <script>
 function makeFilterButtons(group,names,choose){group.replaceChildren(...names.map((name,i)=>{const b=document.createElement('button');b.type='button';b.textContent=name;b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>choose(i));return b;}));}
@@ -153,7 +162,7 @@ function mount(c){const d=dataset(),all=[...d.similar,...d.varied,...d.test],raw
 <div class="stage" role="region" aria-labelledby="${id('h1')}"><p class="eyebrow">01 / Capture</p><div class="sensor-heading">${sensorIcons[c.id]}<h3 id="${id('h1')}">Raw sensor data</h3></div><p>${c.raw}</p><div class="pair"><div class="visual">${canvas('source',c.sensor+' signal A')}<p>Sensor A</p></div><div class="visual">${canvas('zoom','Same sensor signal')}<p id="${id('caption')}">Computer view</p></div></div><div class="readout" id="${id('bits') }" hidden><p>Sample 1: <strong id="${id('value')}"></strong></p><p>8-bit code: <strong class="bits" id="${id('binary')}"></strong></p><p class="note">A teaching example: map the reading from -1 to +1 onto 0 to 255.</p></div><p class="observe"><strong>Is the signal clear?</strong> ${c.id==='sound'?'Can you hear the busy beeping behind the tune?':c.id==='motion'?'Can you spot the small jitters and sudden spikes in the movement?':'Can you spot the unexpected distance spikes around the object?'}</p><p class="note">${c.hint}</p><button id="${id('reveal')}" aria-pressed="false" aria-controls="${id('bits')}">${c.id==='sound'?'Reveal samples & play tune':'Reveal samples'}</button><div class="sr" role="status" id="${id('live')}"></div></div>
 <div class="stage" role="region" aria-labelledby="${id('h2')}"><p class="eyebrow">02 / Process</p><h3 id="${id('h2')}">Signal processing</h3><div class="pair"><div class="visual">${canvas('before','Original sensor A')}<p>Before</p></div><div class="visual">${canvas('after','Filtered sensor A')}<p>After</p></div></div><div class="readout" role="status"><h4 id="${id('filterName')}"></h4><p id="${id('desc')}"></p></div><p class="observe"><strong>Is there any background noise? How can you get a clearer signal?</strong> Try out the different filters.</p><div id="${id('filter')}" class="filter-options" role="group" aria-label="Choose a filter"></div>${c.id==='sound'?`<div class="train-controls"><button id="${id('listenRaw')}">Play original noisy sound</button><button id="${id('listenFiltered')}">Play filtered sound</button></div><p class="note" id="${id('audioStatus')}" role="status">Listen for the background beeping. Try the low-pass filter.</p>`:''}</div>
 <div class="stage" role="region" aria-labelledby="${id('h3')}"><p class="eyebrow">03 / Learn</p><h3 id="${id('h3')}">Machine learning</h3><h4>Training Data</h4><p class="note training-mode" id="${id('modeTitle')}"></p><p class="note" id="${id('modeDesc')}"></p><div class="tiles" role="list" aria-label="Training samples" id="${id('training')}"></div><h4>Test Data</h4><p class="note">Unseen by the machine. The answers are known to humans.</p><div class="tiles" role="list" aria-label="Test samples" id="${id('testing')}"></div><p class="note">Sample A is in training. All examples use the selected filter. Test samples never enter training.</p><p class="observe"><strong>Will the machine make better predictions if it learns from varied examples instead of the same pattern?</strong></p><button id="${id('mode')}" aria-pressed="false">Switch to varied data</button></div>
-<div class="stage" role="region" aria-labelledby="${id('h4')}"><p class="eyebrow">04 / Predict</p><h3 id="${id('h4')}">Output</h3><p>Compare the prediction with the actual label. The percentage shows how many of the three closest training examples agree, not a guarantee of correctness.</p><div class="readout" role="status" id="${id('status')}">Ready to train.</div><div class="tiles" role="list" aria-label="Predictions" id="${id('results')}"></div><details id="${id('morePredictions')}" class="more-predictions" hidden><summary>See 4 more examples</summary><div id="${id('moreResults')}" class="tiles" role="list" aria-label="Additional predictions"></div></details><p id="${id('compare')}" class="note"></p><div class="reflection observe"><p><strong>Are these results what you expected?</strong></p><p>If not, go back to Stage 2 to prepare the data differently using a filter. Or go back to Stage 3 to test with <strong>more varied</strong> data.</p></div><p class="takeaway">AI can learn the wrong patterns and make incorrect predictions. Generative AI can also invent false information, called hallucinations.</p>${c.id==='av'?'<p class="note">This is a toy object classifier, not a driving system or safety demonstration.</p>':''}<div class="train-controls"><div class="training-mode">Training mode: <span id="${id('outputMode')}">Similar data</span><div>Selected filter: <span id="${id('outputFilter')}">No filter</span></div></div><button id="${id('train')}" aria-describedby="${id('outputMode')} ${id('outputFilter')}">Train machine</button></div></div></div><a class="back" href="#main">Back to exhibit choices</a>`;document.getElementById('moreLabs').append(sec);
+<div class="stage" role="region" aria-labelledby="${id('h4')}"><p class="eyebrow">04 / Predict</p><h3 id="${id('h4')}">Output</h3><p>Compare the prediction with the actual label. The percentage shows how many of the three closest training examples agree, not a guarantee of correctness.</p><div class="readout" role="status" id="${id('status')}">Ready to train.</div><div class="tiles" role="list" aria-label="Predictions" id="${id('results')}"></div><details id="${id('morePredictions')}" class="more-predictions" hidden><summary>See 4 more examples</summary><div id="${id('moreResults')}" class="tiles" role="list" aria-label="Additional predictions"></div></details><p id="${id('compare')}" class="note"></p><div class="reflection observe"><p><strong>Are these results what you expected?</strong></p><p>If not, go back to Stage 2 to prepare the data differently using a filter. Or go back to Stage 3 to test with <strong>more varied</strong> data.</p></div><p class="takeaway">AI can learn the wrong patterns and make incorrect predictions. Generative AI can also invent false information, called <strong>hallucinations</strong>.</p>${c.id==='av'?'<p class="note">This is a toy object classifier, not a driving system or safety demonstration.</p>':''}<div class="train-controls"><div class="training-mode">Training mode: <span id="${id('outputMode')}">Similar data</span><div>Selected filter: <span id="${id('outputFilter')}">No filter</span></div></div><button id="${id('train')}" aria-describedby="${id('outputMode')} ${id('outputFilter')}">Train machine</button></div></div></div><a class="back" href="#main">Back to exhibit choices</a>`;document.getElementById('moreLabs').append(sec);
 let mode=0,varied=false,reveal=false;const scores=new Map(),original=cache.get('A');let audio=null,playing=null;const process=(a,m)=>c.id==='sound'?soundFilter(a,m):filt(a,m);
 function play(a){try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;audio=audio||new AC();audio.resume().catch(()=>{});if(playing){try{playing.stop()}catch(e){}}const buffer=audio.createBuffer(1,a.length,SOUND_RATE);buffer.copyToChannel(Float32Array.from(a,v=>v*.35),0);playing=audio.createBufferSource();playing.buffer=buffer;playing.connect(audio.destination);playing.start();return true;}catch(e){return false;}}
 function draw(k,a,z=false){graph($(k),a,c,z);}draw('source',original);draw('before',original);draw('zoom',original);
@@ -170,6 +179,143 @@ configs.forEach(mount);
  const labs=[...document.querySelectorAll('main section')].filter(s=>s.querySelector('.stages'));
  const links=[...document.querySelectorAll('.labnav a')];
  const names=['Raw sensor data','Signal processing','Machine learning','Output'];
+ // EDIT HERE: short vocabulary definitions, stage assignments and real-life examples.
+ const vocabulary = {
+  "Binary": "A way to represent numbers using only 0s and 1s.",
+  "Quantization": "Rounding a sensor measurement to one of a limited set of values, such as 0 to 255.",
+  "Nyquist–Shannon Sampling Theorem": "For an ideal band-limited signal, sampling faster than twice its highest frequency preserves the information needed to reconstruct it.",
+  "Convolution": "Sliding a pattern of weights across neighboring values and adding the weighted values to produce a new signal or image.",
+  "Fast Fourier Transform (FFT)": "A fast algorithm that finds the frequencies that make up a signal, such as the pitches in a tune.",
+  "Convolutional Neural Network (CNN)": "A machine learning model that learns filters to detect patterns such as edges, shapes and objects.",
+  "Hallucination": "When generative AI produces false or unsupported information. A wrong sensor classification is a prediction error, not necessarily a hallucination.",
+  "Movement and rotation": "Movement changes position; rotation turns an object around an axis.",
+  "Accelerometer": "Measures acceleration, including the apparent effect of gravity when held still.",
+  "Gyroscope": "Measures how fast an object turns around an axis.",
+  "Magnetometer": "Measures magnetic fields; it can help estimate compass direction.",
+  "IMU (Inertial Measurement Unit)": "A device combining accelerometers and gyroscopes to measure acceleration and rotation. Some units also include a magnetometer.",
+  "Sensor Fusion": "Combining readings from several sensors to estimate what is happening more reliably.",
+  "Radar": "Uses radio waves and their reflections to detect objects, distance and relative speed.",
+  "Sonar": "Uses sound echoes to detect objects and distances. Cars may use short-range ultrasonic parking sensors.",
+  "LiDAR": "Uses pulses of laser light to measure distances and build a map of nearby objects.",
+  "Training Data": "Labeled examples used to teach a model.",
+  "Test Data": "New examples held back to check how well a model works."
+};
+ const stageVocabulary = {
+  "image": [
+    [
+      "Binary",
+      "Quantization"
+    ],
+    [
+      "Convolution"
+    ],
+    [
+      "Training Data",
+      "Test Data",
+      "Convolutional Neural Network (CNN)"
+    ],
+    [
+      "Hallucination"
+    ]
+  ],
+  "sound": [
+    [
+      "Binary",
+      "Quantization",
+      "Nyquist–Shannon Sampling Theorem"
+    ],
+    [
+      "Convolution",
+      "Fast Fourier Transform (FFT)"
+    ],
+    [
+      "Training Data",
+      "Test Data"
+    ],
+    [
+      "Hallucination"
+    ]
+  ],
+  "motion": [
+    [
+      "Binary",
+      "Quantization",
+      "Movement and rotation",
+      "Accelerometer",
+      "Gyroscope",
+      "Magnetometer",
+      "Nyquist–Shannon Sampling Theorem"
+    ],
+    [
+      "Convolution",
+      "Fast Fourier Transform (FFT)"
+    ],
+    [
+      "Training Data",
+      "Test Data"
+    ],
+    [
+      "Hallucination"
+    ]
+  ],
+  "av": [
+    [
+      "Binary",
+      "Quantization",
+      "LiDAR"
+    ],
+    [
+      "Convolution"
+    ],
+    [
+      "Training Data",
+      "Test Data",
+      "Convolutional Neural Network (CNN)"
+    ],
+    [
+      "Hallucination"
+    ]
+  ]
+};
+ const realExamples = {
+  "image": {
+    "text": "A phone camera can use a CNN to find faces in a photo. Learned filters can detect edges and shapes even when lighting changes. This exhibit uses a simpler nearest-neighbor model, not a CNN.",
+    "terms": [
+      "Convolutional Neural Network (CNN)"
+    ]
+  },
+  "sound": {
+    "text": "A music-recognition app can compare frequency patterns to recognize a song through background noise. An FFT is one common tool for frequency analysis. This exhibit uses direct frequency comparisons rather than an FFT.",
+    "terms": [
+      "Fast Fourier Transform (FFT)"
+    ]
+  },
+  "motion": {
+    "text": "A fitness watch can combine acceleration, rotation and compass readings to estimate movement and orientation. Our experiment uses only one acceleration axis.",
+    "terms": [
+      "IMU (Inertial Measurement Unit)",
+      "Sensor Fusion"
+    ]
+  },
+  "av": {
+    "text": "A self-driving vehicle may combine camera images, radar, LiDAR, ultrasonic sensors and an IMU. Together they can help estimate where objects are and how the vehicle is moving. This exhibit simulates one range scan, not a complete sensor-fusion system.",
+    "terms": [
+      "Radar",
+      "Sonar",
+      "LiDAR",
+      "IMU (Inertial Measurement Unit)",
+      "Sensor Fusion"
+    ]
+  }
+};
+ function vocabularyBox(keys,note=''){
+  const box=document.createElement('details');box.className='vocab-box';
+  const summary=document.createElement('summary');const title=document.createElement('strong');title.textContent='Science & engineering vocabulary';summary.append(title);
+  const preview=document.createElement('span');preview.className='vocab-preview';keys.forEach((key,i)=>{if(i)preview.append(document.createTextNode(' · '));const term=document.createElement('strong');term.textContent=key;preview.append(term);});summary.append(preview);box.append(summary);
+  const list=document.createElement('ul');keys.forEach(key=>{const li=document.createElement('li');const term=document.createElement('strong');term.textContent=key+': ';li.append(term,document.createTextNode(vocabulary[key]));list.append(li);});box.append(list);
+  if(note){const p=document.createElement('p');p.className='note';p.textContent=note;box.append(p);}return box;
+ }
+
  labs.forEach(lab=>{
   const deck=lab.querySelector('.stages'); const stages=[...deck.children];
   const old=lab.querySelector('.pipeline'); if(old)old.remove();
@@ -181,7 +327,7 @@ configs.forEach(mount);
    const b=document.createElement('button');b.type='button';const label=document.createElement('span');label.className='step-label';label.textContent=(i+1)+'. '+names[i];const choice=document.createElement('span');choice.className='step-choice';b.append(label,choice);b.setAttribute('aria-controls',stage.id);nav.append(b);b.addEventListener('click',()=>show(i));return b;
   });
   function show(i){stages.forEach((stage,j)=>{stage.hidden=i!==j;buttons[j].setAttribute('aria-pressed',String(i===j));});}
-  const output=stages[3];const train=output.querySelector('.train-controls');const heading=output.querySelector('h2,h3');heading.after(train);
+  const output=stages[3];const train=output.querySelector('.train-controls');const heading=output.querySelector('h2,h3');heading.after(train);train.prepend(train.querySelector('button'));
   // Read the existing state displays so the navigation always agrees with the model.
   const prefix=lab.id==='image'?'':lab.id+'-';
   const field=k=>document.getElementById(prefix+k);
@@ -193,12 +339,37 @@ configs.forEach(mount);
   const observer=new MutationObserver(syncChoices);
   [field('reveal'),field('outputFilter'),field('outputMode'),field('train'),resultStatus].forEach(el=>observer.observe(el,{attributes:true,attributeFilter:['aria-pressed'],childList:true,characterData:true,subtree:true}));
   syncChoices();
+  stages.forEach((stage,i)=>{
+   let note='';if(i===1&&lab.id==='sound')note='This demo uses recursive audio filters and direct frequency comparisons, not an FFT.';
+   if(i===1&&lab.id==='motion')note='An FFT could help find repeating motion frequencies; this demo instead uses peaks and other simple features.';
+   if(i===2&&(lab.id==='image'||lab.id==='av'))note='This exhibit uses a simpler three-nearest-neighbor classifier, not a CNN.';
+   stage.append(vocabularyBox(stageVocabulary[lab.id][i],note));
+  });
   show(0);
   const example=document.createElement('section');example.className='real-life';example.setAttribute('aria-labelledby',lab.id+'-real-life');
-  example.innerHTML='<h3 id="'+lab.id+'-real-life">Real-life example</h3><p class="placeholder">Space reserved for a real-life example.</p><!-- Add editable real-life example content here. -->';frame.after(example);
+  example.innerHTML='<h3 id="'+lab.id+'-real-life">Real-life example</h3>';const exampleText=document.createElement('p');exampleText.textContent=realExamples[lab.id].text;example.append(exampleText,vocabularyBox(realExamples[lab.id].terms));frame.after(example);
  });
  function selectLab(){const key=location.hash.slice(1);const active=labs.find(l=>l.id===key)||labs[0];labs.forEach(l=>l.hidden=l!==active);links.forEach(a=>{if(a.hash==='#'+active.id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});}
  window.addEventListener('hashchange',selectLab);selectLab();
+})();
+</script>
+
+<script>
+// Curated links supplied in Responsible Use of A.I.; content below is exhibit-specific teaching guidance.
+(()=>{
+const resources={"binary": [["Binary & Data", "Khan Academy · 6 min", "https://www.khanacademy.org/computing/code-org/computers-and-the-internet/how-computers-work/v/khan-academy-and-codeorg-binary-data"], ["Circuits & Logic", "Khan Academy · 4:45", "https://www.khanacademy.org/computing/code-org/computers-and-the-internet/how-computers-work/v/khan-academy-and-codeorg-circuits-logic"]], "sound": [["Fourier Transform Explained (for Beginners)", "Ali The Dazzling · 9:47", "https://www.youtube.com/watch?v=iOsGkk63NfE"]], "motion": [["The bizarre flashing lights on a smartwatch", "Steve Mould · 13:28", "https://www.youtube.com/watch?v=BFZxlauizx0"], ["Photoplethysmography (PPG): Origins to Modern Applications in Wearable Technology", "Dr. Cailbhe Doherty / UCD · 12:41 · advanced", "https://www.youtube.com/watch?v=YjM_bvzwwRc"]], "av": [["LiDAR vs. Tesla: the race for fully self driving cars", "The Verge · 7:26 · 2023", "https://www.youtube.com/watch?v=pUtJ8HPZRkw"], ["Sense, Solve, and Go: The Magic of the Waymo Driver", "Waymo · 3:40 · company perspective", "https://www.youtube.com/watch?v=hA_-MkU0Nfw"], ["Why You Should Want Driverless Cars On Roads Now", "Veritasium · 18:07 · 2021", "https://www.youtube.com/watch?v=yjztvddhZmI"], ["Navigating San Francisco: A Deep Dive into NVIDIA’s L2++ Autonomous Driving Stack", "NVIDIA · 9:07 · advanced, company perspective", "https://www.youtube.com/watch?v=XH9N1SIJ7Dg"], ["The Two Opposite Futures of Self-Driving Cars", "Cleo Abram · start at 6:57", "https://www.youtube.com/watch?v=Hr6GPYCHTfA&t=417s"]], "bias": [["Coded Bias", "Documentary · 86 min · Harvard library access may be required", "https://hollis.harvard.edu/discovery/fulldisplay?docid=alma99156420564203941&context=L&vid=01HVD_INST:HVD2&lang=en&search_scope=MyInstitution&adaptor=Local%20Search%20Engine&tab=LibraryCatalog&query=any,contains,coded%20bias&offset=0"]], "educator": [["Protecting sensitive data in AI apps", "Video · 8 min", "https://www.youtube.com/watch?v=ct1nuLS-wlA&list=PLIivdWyY5sqJwq_pgOxcHzusWjXDVCEiX&index=35"], ["Best practices for using generative AI", "Harvard HUIT Privacy & Security", "https://privsec.harvard.edu/best-practices-using-generative-ai"], ["AI Glossary", "Harvard T.H. Chan School of Public Health", "https://hsph.harvard.edu/advanced-learning-academy/ai-glossary/"], ["Generative AI resources", "Harvard FAS", "https://www.fas.harvard.edu/gai"], ["Teaching in the age of AI", "Harvard Business School", "https://www.hbs.edu/teaching/case-method/teaching-foundations/teaching-in-the-age-of-ai"], ["Artificial intelligence teaching resources", "Harvard Derek Bok Center", "https://bokcenter.harvard.edu/artificial-intelligence"]]};
+const responsible={"image": [["Bias", "If a face detector learns from only one kind of face or lighting, it may miss other faces. Test with many different people and conditions."], ["Privacy", "A photo may reveal a face, a home or a location. Ask permission before collecting or sharing someone’s picture."], ["Security", "Keep private photos protected and use trusted apps. Do not upload someone else’s photos without permission."], ["Human-in-the-loop", "A person should check important decisions based on images. A confident prediction can still be wrong."], ["Think about it", "What happens if a camera is trained only on pictures taken in bright sunlight?"]], "sound": [["Bias", "A sound recognizer may struggle with unfamiliar accents, voices, instruments or background sounds. Use many kinds of recordings when testing."], ["Privacy", "Microphones can capture private conversations. Ask before recording other people."], ["Security", "Protect recordings and limit which apps can access the microphone."], ["Human-in-the-loop", "Check an important voice command or alarm before acting on a doubtful prediction."], ["Think about it", "Could a loud classroom make a voice assistant misunderstand someone?"]], "motion": [["Bias", "People move at different speeds and in different ways. A watch trained on only one type of movement may count some activities incorrectly."], ["Privacy", "Activity and health readings can reveal personal habits. Choose carefully who can see them."], ["Security", "Use trusted apps, keep the watch updated and protect your account."], ["Human-in-the-loop", "A watch can help you notice patterns, but it is not a doctor. Ask a trusted adult or health professional about worrying readings."], ["Think about it", "Would a step counter work equally well for someone using a wheelchair?"]], "av": [["Bias", "A vehicle should be tested with many kinds of pedestrians, road users, weather and lighting, not just clear sunny roads."], ["Privacy", "Vehicle cameras and sensors may collect information about people and places. Collect and keep only what is needed."], ["Security", "Protect vehicle software and sensor data from tampering. Engineers must maintain secure updates."], ["Human-in-the-loop", "People must design, test and oversee driving systems. Drivers must follow the system’s limits and supervision requirements."], ["Think about it", "What should a vehicle do if its camera and radar disagree?"]]};
+function links(items,title='Explore further'){
+ const details=document.createElement('details');details.className='resource-list';const summary=document.createElement('summary');summary.textContent=title;details.append(summary);const ul=document.createElement('ul');items.forEach(([name,meta,url])=>{const li=document.createElement('li');const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=name;const small=document.createElement('small');small.textContent=meta+' · Internet required';li.append(a,small);ul.append(li);});details.append(ul);return details;
+}
+for(const [id,rows] of Object.entries(responsible)){
+ const lab=document.getElementById(id);const stages=lab.querySelectorAll('.stage');const example=lab.querySelector('.real-life');
+ stages[0].append(links(resources.binary,'Explore further: how computers work'));
+ if(id==='sound')stages[1].append(links(resources.sound,'Explore further: frequency analysis'));
+ if(id==='motion'||id==='av')example.append(links(resources[id],'Explore further: real-world technology'));
+ if(id==='motion'){const p=document.createElement('p');p.className='note';p.textContent='The watch videos introduce PPG, a light-based way to estimate pulse, not the acceleration sensor used in this experiment.';example.append(p);}
+ const box=document.createElement('section');box.className='responsible-ai';box.setAttribute('aria-labelledby',id+'-responsible-title');const h=document.createElement('h3');h.id=id+'-responsible-title';h.textContent='Responsible AI';const intro=document.createElement('p');intro.textContent='How can engineers make AI fair, private, secure and safe to use?';box.append(h,intro);const grid=document.createElement('div');grid.className='responsible-grid';rows.slice(0,4).forEach(([term,definition])=>{const p=document.createElement('p');const strong=document.createElement('strong');strong.textContent=term;p.append(strong,document.createTextNode(definition));grid.append(p);});box.append(grid);const question=document.createElement('p');question.className='observe';const label=document.createElement('strong');label.textContent=rows[4][0]+': ';question.append(label,document.createTextNode(rows[4][1]));box.append(question);if(id==='image')box.append(links(resources.bias,'Explore further: bias (documentary)'));box.append(links(resources.educator,'Resources for educators and older learners'));example.after(box);
+}
 })();
 </script>
 </body></html>
